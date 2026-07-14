@@ -57,16 +57,59 @@ public class AplicacionVista {
     }
  
 // Este método realiza una tarea específica cuando otra parte del programa lo llama.
- private void crearPerfil(){
+private void crearPerfil() {
     cabecera("CREAR PERFIL");
-// Aquí se guarda un valor dentro de una variable.
-    String n=Entrada.texto(scanner,"Nombre del usuario: ");
-// Aquí se guarda un valor dentro de una variable.
-    String r=Entrada.texto(scanner,"Relación (ej. hijo, cónyuge, padre): ");
-// Aquí se guarda un valor dentro de una variable.
-    String e=Entrada.emailOpcional(scanner,"Email (opcional): ");
-// Aquí se guarda un valor dentro de una variable.
-    Perfil p=perfiles.crear(n,r,e);System.out.println("Perfil creado: "+p.getCodigo()+" - "+p.getNombre());
+
+    // Validar nombre
+    String n;
+
+    do {
+        n = Entrada.texto(scanner, "Nombre del usuario: ");
+
+        if (!n.matches("[a-zA-ZÁÉÍÓÚáéíóúÑñ ]+")) {
+            System.out.println("Error: El nombre solo puede contener letras.");
+        }
+
+    } while (!n.matches("[a-zA-ZÁÉÍÓÚáéíóúÑñ ]+"));
+
+    // Seleccionar relación
+    String[] relaciones = {
+        "Usuario principal",
+        "Padre",
+        "Madre",
+        "Hijo",
+        "Hija",
+        "Cónyuge",
+        "Hermano",
+        "Hermana"
+    };
+
+    System.out.println("\nTipo de relación:");
+
+    for (int i = 0; i < relaciones.length; i++) {
+        System.out.println((i + 1) + ". " + relaciones[i]);
+    }
+
+    int opcion = Entrada.entero(
+            scanner,
+            "Seleccione una opción: ",
+            1,
+            relaciones.length
+    );
+
+    String r = relaciones[opcion - 1];
+
+    // Email
+    String e = Entrada.emailOpcional(scanner, "Email (opcional): ");
+
+    // Crear perfil
+    Perfil p = perfiles.crear(n, r, e);
+
+    System.out.println("\nPerfil creado correctamente.");
+    System.out.println("Código: " + p.getCodigo());
+    System.out.println("Nombre: " + p.getNombre());
+    System.out.println("Relación: " + p.getRelacion());
+
     Entrada.pausa(scanner);
 }
  
